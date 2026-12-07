@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Афиша — мероприятия твоего города</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <a href="/" class="logo">Афиша</a>
+
+            <nav class="nav">
+                <a href="#events">Мероприятия</a>
+                <a href="#categories">Категории</a>
+            </nav>
+
+            <a href="#events" class="header-button">Найти событие</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <p class="hero-label">ТВОЙ ГОРОД — ТВОИ СОБЫТИЯ</p>
+                <h1>Найди событие,<br>которое тебе по душе</h1>
+                <p class="hero-description">
+                    Концерты, выставки, фестивали и другие интересные мероприятия
+                    в одном месте.
+                </p>
+
+                <div class="hero-search">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Какое мероприятие ищем?"
+                    >
+                    <button id="searchButton">Найти</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="container categories" id="categories">
+            <h2>Категории</h2>
+
+            <div class="category-list">
+                <button class="category active" data-category="all">Все мероприятия</button>
+                <button class="category" data-category="Музыка">Музыка</button>
+                <button class="category" data-category="Спорт">Спорт</button>
+                <button class="category" data-category="Образование">Образование</button>
+                <button class="category" data-category="Искусство">Искусство</button>
+            </div>
+        </section>
+
+        <section class="container events" id="events">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Популярные мероприятия</h2>
+                    <p>Интересные события, которые могут тебе понравиться</p>
+                </div>
+
+                <select id="sortSelect">
+                    <option value="default">По умолчанию</option>
+                    <option value="date-asc">Сначала ближайшие</option>
+                    <option value="date-desc">Сначала дальние</option>
+                </select>
+            </div>
+
+            <div class="event-list">
+
+                <article class="event-card">
+                    <div class="event-image music">♫</div>
+                    <div class="event-info">
+                        <span class="event-category">Музыка</span>
+                        <h3>Музыкальный вечер</h3>
+                        <p>Живое исполнение и атмосфера настоящего концерта.</p>
+                        <div class="event-details">
+                            <span>15 декабря</span>
+                            <span>Астана</span>
+                        </div>
+                        <div class="event-extra">
+                            <span>Концертный зал</span>
+                            <strong>от 3000 ₸</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card">
+                    <div class="event-image sport">⚽</div>
+                    <div class="event-info">
+                        <span class="event-category">Спорт</span>
+                        <h3>Спортивный фестиваль</h3>
+                        <p>Активный день, соревнования и новые знакомства.</p>
+                        <div class="event-details">
+                            <span>18 декабря</span>
+                            <span>Астана</span>
+                        </div>
+                        <div class="event-extra">
+                            <span>Спортивный комплекс</span>
+                            <strong>Бесплатно</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card">
+                    <div class="event-image art">✦</div>
+                    <div class="event-info">
+                        <span class="event-category">Искусство</span>
+                        <h3>Выставка современного искусства</h3>
+                        <p>Знакомство с работами современных художников.</p>
+                        <div class="event-details">
+                            <span>20 декабря</span>
+                            <span>Астана</span>
+                        </div>
+                        <div class="event-extra">
+                            <span>Выставочный центр</span>
+                            <strong>от 2000 ₸</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card">
+                    <div class="event-image music">♫</div>
+                    <div class="event-info">
+                        <span class="event-category">Музыка</span>
+                        <h3>Вечер живой музыки</h3>
+                        <p>Выступления местных исполнителей и музыкальная программа.</p>
+                        <div class="event-details">
+                            <span>22 декабря</span>
+                            <span>Астана</span>
+                        </div>
+                        <div class="event-extra">
+                            <span>Музыкальный клуб</span>
+                            <strong>от 2500 ₸</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card">
+                    <div class="event-image sport">⚽</div>
+                    <div class="event-info">
+                        <span class="event-category">Спорт</span>
+                        <h3>Турнир по мини-футболу</h3>
+                        <p>Спортивное соревнование для любителей футбола.</p>
+                        <div class="event-details">
+                            <span>25 декабря</span>
+                            <span>Астана</span>
+                        </div>
+                        <div class="event-extra">
+                            <span>Спортивная арена</span>
+                            <strong>Бесплатно</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="event-card">
+                    <div class="event-image art">✦</div>
+                    <div class="event-info">
+                        <span class="event-category">Искусство</span>
+                        <h3>Творческая выставка</h3>
+                        <p>Работы молодых художников и творческие проекты.</p>
+                        <div class="event-details">
+                            <span>28 декабря</span>
+                            <span>Астана</span>
+                        </div>
+                        <div class="event-extra">
+                            <span>Галерея искусств</span>
+                            <strong>от 1500 ₸</strong>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Афиша. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

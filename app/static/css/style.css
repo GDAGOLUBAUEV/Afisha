@@ -1,0 +1,308 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f8fc;
+    color: #20243a;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Шапка сайта */
+.header {
+    background: white;
+    border-bottom: 1px solid #eeeeF3;
+}
+
+.header-content {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #252b42;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #6558e8;
+}
+
+.nav {
+    display: flex;
+    gap: 35px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #555a70;
+    font-size: 15px;
+}
+
+.nav a:hover {
+    color: #6558e8;
+}
+
+.header-button,
+.hero-button {
+    background: #6558e8;
+    color: white;
+    text-decoration: none;
+    padding: 13px 22px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+/* Главный блок */
+.hero {
+    background: linear-gradient(120deg, #252b50, #5146a8);
+    padding: 100px 0;
+    color: white;
+}
+
+.hero-label {
+    color: #c6c1ff;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.hero-description {
+    max-width: 540px;
+    color: #deddf5;
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+.hero-button {
+    display: inline-block;
+    background: white;
+    color: #5146a8;
+    font-weight: bold;
+}
+
+/* Категории */
+.categories {
+    padding-top: 65px;
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.category {
+    background: white;
+    border: 1px solid #e7e7ef;
+    padding: 13px 22px;
+    border-radius: 25px;
+    color: #555a70;
+}
+
+/* Карточки мероприятий */
+.events {
+    padding-top: 70px;
+    padding-bottom: 80px;
+}
+
+.section-heading p {
+    color: #85899a;
+    margin-top: -12px;
+    margin-bottom: 28px;
+}
+
+.event-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.event-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #eeeeF3;
+    transition: transform 0.2s;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+}
+
+.event-image {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+}
+
+.music {
+    background: #e9e5ff;
+    color: #6558e8;
+}
+
+.sport {
+    background: #e1f4eb;
+    color: #269b65;
+}
+
+.art {
+    background: #ffebdf;
+    color: #e17c42;
+}
+
+.event-info {
+    padding: 22px;
+}
+
+.event-category {
+    color: #6558e8;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.event-info h3 {
+    font-size: 19px;
+    margin: 12px 0;
+}
+
+.event-info p {
+    color: #777c8d;
+    line-height: 1.5;
+    font-size: 14px;
+    min-height: 42px;
+}
+
+.event-details {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 22px;
+    padding-top: 15px;
+    border-top: 1px solid #eeeeF3;
+    color: #777c8d;
+    font-size: 13px;
+}
+
+/* Подвал */
+.footer {
+    background: #252b42;
+    color: #c5c7d2;
+    padding: 25px 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Отображение на телефонах */
+@media (max-width: 800px) {
+    .event-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 550px) {
+    .nav {
+        display: none;
+    }
+
+    .event-list {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 70px 0;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+}
+
+.hero-search {
+    display: flex;
+    gap: 12px;
+    max-width: 650px;
+    margin-top: 35px;
+    background: white;
+    padding: 8px;
+    border-radius: 12px;
+}
+
+.hero-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 15px;
+    font-size: 16px;
+    color: #252b42;
+}
+
+.hero-search button {
+    border: none;
+    background: #6558e8;
+    color: white;
+    padding: 0 30px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.hero-search button:hover {
+    background: #5146c8;
+}
+
+@media (max-width: 550px) {
+    .hero-search button {
+        padding: 0 18px;
+    }
+}
+
+.event-extra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    font-size: 13px;
+}
+
+.event-extra span {
+    color: #85899a;
+}
+
+.event-extra strong {
+    color: #6558e8;
+}
