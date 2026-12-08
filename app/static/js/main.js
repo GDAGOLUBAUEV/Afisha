@@ -1,66 +1,82 @@
 const searchInput = document.getElementById("searchInput");
 const searchButton = document.getElementById("searchButton");
-const eventCards = document.querySelectorAll(".event-card");
-const categoryButtons = document.querySelectorAll(".category");
 const sortSelect = document.getElementById("sortSelect");
+const eventList = document.getElementById("eventList");
+const categoryButtons = document.querySelectorAll(".category");
 
 let selectedCategory = "all";
 
-function filterEvents() {
-    const searchText = searchInput.value.toLowerCase().trim();
-
-    eventCards.forEach(card => {
-        const eventText = card.textContent.toLowerCase();
-        const eventCategory = card.querySelector(".event-category").textContent.trim();
-
-        const matchesSearch = eventText.includes(searchText);
-        const matchesCategory =
-            selectedCategory === "all" ||
-            eventCategory === selectedCategory;
-
-        card.style.display =
-            matchesSearch && matchesCategory ? "block" : "none";
+async function loadEvents() {
+    const params = new URLSearchParams({
+        search: searchInput.value,
+        sort: sortSelect.value,
+        category: selectedCategory
     });
+
+    try {
+        const response = await fetch(`/api/events?${params}`);
+
+        if (!response.ok) {
+            throw new Error("Ошибка загрузки мероприятий");
+        }
+
+        const events = await response.json();
+
+        eventList.innerHTML = "";
+
+        if (events.length === 0) {
+            eventList.innerHTML = "<p>Мероприятия не найдены.</p>";
+            return;
+        }
+
+        events.forEach(event => {
+            const card = document.createElement("article");
+            card.className = "event-card";
+
+            card.innerHTML = `
+                <div class="event-image art">✦</div>
+                <div class="event-info">
+                    <span class="event-category">
+                        ${event.category || "Без категории"}
+                    </span>
+                    <h3>${event.title}</h3>
+                    <p>${event.description || ""}</p>
+                    <div class="event-details">
+                        <span>${new Date(event.event_date).toLocaleString("ru-RU")}</span>
+                        <span>${event.city}</span>
+                    </div>
+                    <div class="event-extra">
+                        <span>${event.venue || "Место уточняется"}</span>
+                        <strong>${event.price || "Цена уточняется"}</strong>
+                    </div>
+                </div>
+            `;
+
+            eventList.appendChild(card);
+        });
+
+    } catch (error) {
+        eventList.innerHTML = "<p>Не удалось загрузить мероприятия.</p>";
+        console.error(error);
+    }
 }
 
-searchButton.addEventListener("click", filterEvents);
-searchInput.addEventListener("input", filterEvents);
+searchButton.addEventListener("click", loadEvents);
+searchInput.addEventListener("input", loadEvents);
+sortSelect.addEventListener("change", loadEvents);
 
 categoryButtons.forEach(button => {
     button.addEventListener("click", () => {
         selectedCategory = button.dataset.category;
 
-        categoryButtons.forEach(btn => btn.classList.remove("active"));
+        categoryButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
         button.classList.add("active");
 
-        filterEvents();
+        loadEvents();
     });
 });
 
-// Сортировка мероприятий по дате
-
-sortSelect.addEventListener("change", () => {
-    const eventList = document.querySelector(".event-list");
-    const cards = Array.from(eventCards);
-
-    cards.sort((a, b) => {
-        const dateA = parseInt(
-            a.querySelector(".event-details span").textContent
-        );
-        const dateB = parseInt(
-            b.querySelector(".event-details span").textContent
-        );
-
-        if (sortSelect.value === "date-asc") {
-            return dateA - dateB;
-        }
-
-        if (sortSelect.value === "date-desc") {
-            return dateB - dateA;
-        }
-
-        return 0;
-    });
-
-    cards.forEach(card => eventList.appendChild(card));
-});
+loadEvents();

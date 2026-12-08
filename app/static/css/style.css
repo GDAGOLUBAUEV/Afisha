@@ -142,8 +142,9 @@ h2 {
 
 .event-list {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 24px;
+    width: 100%;
 }
 
 .event-card {
@@ -306,3 +307,6 @@ h2 {
 .event-extra strong {
     color: #6558e8;
 }
+
+
+
