@@ -126,7 +126,8 @@ def get_events(
 
 
 @app.post("/api/events")
-def create_event(event_data: EventCreate):
+def create_event(request: Request, event_data: EventCreate):
+    check_admin(request)
     connection = get_db_connection()
 
     try:
@@ -182,7 +183,8 @@ def create_event(event_data: EventCreate):
 
     
 @app.delete("/api/events/{event_id}")
-def delete_event(event_id: int):
+def delete_event(event_id: int, request: Request):
+    check_admin(request)
     connection = get_db_connection()
 
     try:
@@ -218,7 +220,8 @@ def delete_event(event_id: int):
 
 
 @app.put("/api/events/{event_id}")
-def update_event(event_id: int, event_data: EventCreate):
+def update_event(event_id: int, request: Request, event_data: EventCreate):
+    check_admin(request)
     connection = get_db_connection()
 
     try:
@@ -403,6 +406,19 @@ def get_current_user(request: Request):
         "username": request.session["username"],
         "role": request.session["role"]
     }   
+
+def check_admin(request: Request):
+    if "user_id" not in request.session:
+        raise HTTPException(
+            status_code=401,
+            detail="Необходимо войти в аккаунт"
+        )
+
+    if request.session.get("role") != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Недостаточно прав. Требуется администратор"
+        )
 
 @app.post("/api/logout")
 def logout_user(request: Request):
