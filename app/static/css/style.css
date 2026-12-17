@@ -309,4 +309,268 @@ h2 {
 }
 
 
+/* Кнопки авторизации */
+.auth-buttons,
+.user-panel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.auth-buttons button,
+.user-panel button {
+    cursor: pointer;
+    border: none;
+}
+
+/* Затемнение фона */
+.auth-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+/* Окно авторизации */
+.auth-content {
+    position: relative;
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.auth-content h2 {
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+#closeAuth {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.auth-content form input {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.auth-content form button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #6c5ce7;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.auth-content form button:hover {
+    background: #5848c8;
+}
+
+.auth-content form p {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+/* ============================= */
+/* ПАНЕЛЬ АДМИНИСТРАТОРА */
+/* ============================= */
+
+.admin-panel {
+    margin: 60px auto;
+    padding: 35px;
+    background: #171624;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+    color: #ffffff;
+}
+
+.admin-panel h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.admin-panel > p {
+    color: #aaa8bd;
+    margin-bottom: 30px;
+}
+
+#eventForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+#eventForm input,
+#eventForm textarea,
+#eventForm select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 16px;
+    background: #242235;
+    border: 1px solid #39364f;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#eventForm textarea {
+    min-height: 110px;
+    resize: vertical;
+    grid-column: span 2;
+}
+
+#eventForm input:focus,
+#eventForm textarea:focus,
+#eventForm select:focus {
+    border-color: #8b70ff;
+    box-shadow: 0 0 0 3px rgba(139, 112, 255, 0.15);
+}
+
+#eventForm input::placeholder,
+#eventForm textarea::placeholder {
+    color: #858198;
+}
+
+#eventForm button {
+    grid-column: span 2;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #8065f5, #a06bff);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+#eventForm button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+#adminMessage {
+    grid-column: span 2;
+    color: #a99aff;
+    font-size: 14px;
+}
+
+@media (max-width: 650px) {
+    .admin-panel {
+        padding: 22px;
+    }
+
+    #eventForm {
+        grid-template-columns: 1fr;
+    }
+
+    #eventForm textarea,
+    #eventForm button,
+    #adminMessage {
+        grid-column: span 1;
+    }
+}
+
+
+/* СПИСОК МЕРОПРИЯТИЙ АДМИНИСТРАТОРА */
+
+.admin-events {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #39364f;
+}
+
+.admin-events h3 {
+    color: #ffffff;
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+#adminEventsList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-event-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px;
+    background: #242235;
+    border: 1px solid #39364f;
+    border-radius: 12px;
+}
+
+.admin-event-item strong {
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.admin-event-item div {
+    display: flex;
+    gap: 10px;
+}
+
+.admin-event-item button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    background: #7058db;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.admin-event-item button:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
+}
+
+.admin-event-item button:last-child {
+    background: #c94f65;
+}
+
+@media (max-width: 650px) {
+    .admin-event-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-event-item div {
+        width: 100%;
+    }
+
+    .admin-event-item button {
+        flex: 1;
+    }
+}
 

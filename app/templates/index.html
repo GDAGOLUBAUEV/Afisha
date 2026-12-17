@@ -1,90 +1,161 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Афиша — мероприятия твоего города</title>
-    <link rel="stylesheet" href="/static/css/style.css">
-</head>
-<body>
+    <!DOCTYPE html>
+    <html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Афиша — мероприятия твоего города</title>
+        <link rel="stylesheet" href="/static/css/style.css">
+    </head>
+    <body>
 
-    <header class="header">
-        <div class="container header-content">
-            <a href="/" class="logo">Афиша</a>
+        <header class="header">
+            <div class="container header-content">
+                <a href="/" class="logo">Афиша</a>
 
-            <nav class="nav">
-                <a href="#events">Мероприятия</a>
-                <a href="#categories">Категории</a>
-            </nav>
+                <nav class="nav">
+                    <a href="#events">Мероприятия</a>
+                    <a href="#categories">Категории</a>
+                </nav>
 
-            <a href="#events" class="header-button">Найти событие</a>
-        </div>
-    </header>
-
-    <main>
-        <section class="hero">
-            <div class="container">
-                <p class="hero-label">ТВОЙ ГОРОД — ТВОИ СОБЫТИЯ</p>
-                <h1>Найди событие,<br>которое тебе по душе</h1>
-                <p class="hero-description">
-                    Концерты, выставки, фестивали и другие интересные мероприятия
-                    в одном месте.
-                </p>
-
-                <div class="hero-search">
-                    <input
-                        type="text"
-                        id="searchInput"
-                        placeholder="Какое мероприятие ищем?"
-                    >
-                    <button id="searchButton">Найти</button>
+                <div class="auth-buttons" id="authButtons">
+                    <button id="loginButton" class="header-button">Войти</button>
+                    <button id="registerButton" class="header-button">Регистрация</button>
+                </div>
+                
+                <div class="user-panel" id="userPanel" style="display: none;">
+                    <span id="userName"></span>
+                    <button id="logoutButton" class="header-button">Выйти</button>
                 </div>
             </div>
-        </section>
+        </header>
 
-        <section class="container categories" id="categories">
-            <h2>Категории</h2>
+        <main>
+            <section class="hero">
+                <div class="container">
+                    <p class="hero-label">ТВОЙ ГОРОД — ТВОИ СОБЫТИЯ</p>
+                    <h1>Найди событие,<br>которое тебе по душе</h1>
+                    <p class="hero-description">
+                        Концерты, выставки, фестивали и другие интересные мероприятия
+                        в одном месте.
+                    </p>
 
-            <div class="category-list">
-                <button class="category active" data-category="all">Все мероприятия</button>
-                <button class="category" data-category="Музыка">Музыка</button>
-                <button class="category" data-category="Спорт">Спорт</button>
-                <button class="category" data-category="Образование">Образование</button>
-                <button class="category" data-category="Искусство">Искусство</button>
-            </div>
-        </section>
+                    <div class="hero-search">
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Какое мероприятие ищем?"
+                        >
+                        <button id="searchButton">Найти</button>
+                    </div>
+                </div>
+            </section>
 
-        <section class="container events" id="events">
+            <section class="container categories" id="categories">
+                <h2>Категории</h2>
 
-            <div class="section-heading">
-                <div>
-                    <h2>Популярные мероприятия</h2>
-                    <p>Интересные события, которые могут тебе понравиться</p>
+                <div class="category-list">
+                    <button class="category active" data-category="all">Все мероприятия</button>
+                    <button class="category" data-category="Музыка">Музыка</button>
+                    <button class="category" data-category="Спорт">Спорт</button>
+                    <button class="category" data-category="Образование">Образование</button>
+                    <button class="category" data-category="Искусство">Искусство</button>
+                </div>
+            </section>
+
+            <section class="container events" id="events">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Популярные мероприятия</h2>
+                        <p>Интересные события, которые могут тебе понравиться</p>
+                    </div>
+
+                    <select id="sortSelect">
+                        <option value="default">По умолчанию</option>
+                        <option value="date-asc">Сначала ближайшие</option>
+                        <option value="date-desc">Сначала дальние</option>
+                    </select>
                 </div>
 
-                <select id="sortSelect">
-                    <option value="default">По умолчанию</option>
-                    <option value="date-asc">Сначала ближайшие</option>
-                    <option value="date-desc">Сначала дальние</option>
+                <div class="event-list">
+
+                    <div class="event-list" id="eventList">
+                    <p>Загрузка мероприятий...</p>
+                </div>
+
+                </div>
+            </section>
+        </main>
+        <section class="admin-panel container" id="adminPanel" style="display: none;">
+            <h2>Панель администратора</h2>
+            <p>Управление мероприятиями сайта</p>
+        
+            <form id="eventForm">
+                <input type="text" id="eventTitle" placeholder="Название мероприятия" required>
+        
+                <textarea id="eventDescription" placeholder="Описание мероприятия" required></textarea>
+        
+                <input type="datetime-local" id="eventDate" required>
+        
+                <input type="text" id="eventCity" placeholder="Город" value="Астана" required>
+        
+                <input type="text" id="eventVenue" placeholder="Место проведения" required>
+        
+                <input type="text" id="eventPrice" placeholder="Цена (например, Бесплатно)" required>
+        
+                <select id="eventCategory" required>
+                    <option value="">Выберите категорию</option>
+                    <option value="Музыка">Музыка</option>
+                    <option value="Спорт">Спорт</option>
+                    <option value="Образование">Образование</option>
+                    <option value="Искусство">Искусство</option>
                 </select>
-            </div>
-
-            <div class="event-list">
-
-                <div class="event-list" id="eventList">
-                <p>Загрузка мероприятий...</p>
-            </div>
-
-            </div>
+        
+                <button type="submit">Добавить мероприятие</button>
+                <p id="adminMessage"></p>
+            </form>
+                <div class="admin-events">
+                    <h3>Управление мероприятиями</h3>
+                    <div id="adminEventsList">
+                        <p>Загрузка мероприятий...</p>
+                    </div>
+                </div>
         </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <p>© 2026 Афиша. Все права защищены.</p>
+        <div class="auth-modal" id="authModal" style="display: none;">
+            <div class="auth-content">
+                <button id="closeAuth" type="button">✕</button>
+        
+                <form id="loginForm">
+                    <h2>Вход в аккаунт</h2>
+        
+                    <input type="text" id="loginUsername" placeholder="Имя пользователя" required>
+        
+                    <input type="password" id="loginPassword" placeholder="Пароль" required>
+        
+                    <button type="submit">Войти</button>
+                    <p id="loginMessage"></p>
+                </form>
+        
+                <form id="registerForm" style="display: none;">
+                    <h2>Регистрация</h2>
+        
+                    <input type="text" id="registerUsername" placeholder="Имя пользователя" required>
+        
+                    <input type="email" id="registerEmail" placeholder="Электронная почта" required>
+        
+                    <input type="password" id="registerPassword" placeholder="Пароль" required>
+        
+                    <button type="submit">Зарегистрироваться</button>
+                    <p id="registerMessage"></p>
+                </form>
+            </div>
         </div>
-    </footer>
+        <footer class="footer">
+            <div class="container">
+                <p>© 2026 Афиша. Все права защищены.</p>
+            </div>
+        </footer>
 
-    <script src="/static/js/main.js"></script>
-</body>
-</html>
+        <script src="/static/js/main.js"></script>
+    </body>
+    </html>
