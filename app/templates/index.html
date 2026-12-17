@@ -21,9 +21,10 @@
                     <button id="loginButton" class="header-button">Войти</button>
                     <button id="registerButton" class="header-button">Регистрация</button>
                 </div>
-                
+
                 <div class="user-panel" id="userPanel" style="display: none;">
                     <span id="userName"></span>
+                    <a href="/workspace" class="header-button">Кабинет</a>
                     <button id="logoutButton" class="header-button">Выйти</button>
                 </div>
             </div>
@@ -77,32 +78,34 @@
                     </select>
                 </div>
 
-                <div class="event-list">
-
-                    <div class="event-list" id="eventList">
+                <div class="event-list" id="eventList">
                     <p>Загрузка мероприятий...</p>
-                </div>
-
                 </div>
             </section>
         </main>
         <section class="admin-panel container" id="adminPanel" style="display: none;">
             <h2>Панель администратора</h2>
             <p>Управление мероприятиями сайта</p>
-        
+
             <form id="eventForm">
                 <input type="text" id="eventTitle" placeholder="Название мероприятия" required>
-        
+
                 <textarea id="eventDescription" placeholder="Описание мероприятия" required></textarea>
-        
+
                 <input type="datetime-local" id="eventDate" required>
-        
+
                 <input type="text" id="eventCity" placeholder="Город" value="Астана" required>
-        
+
                 <input type="text" id="eventVenue" placeholder="Место проведения" required>
-        
+
+                <input
+                    type="url"
+                    id="eventImage"
+                    placeholder="Ссылка на изображение мероприятия"
+                >
+
                 <input type="text" id="eventPrice" placeholder="Цена (например, Бесплатно)" required>
-        
+
                 <select id="eventCategory" required>
                     <option value="">Выберите категорию</option>
                     <option value="Музыка">Музыка</option>
@@ -110,7 +113,7 @@
                     <option value="Образование">Образование</option>
                     <option value="Искусство">Искусство</option>
                 </select>
-        
+
                 <button type="submit">Добавить мероприятие</button>
                 <p id="adminMessage"></p>
             </form>
@@ -124,27 +127,27 @@
         <div class="auth-modal" id="authModal" style="display: none;">
             <div class="auth-content">
                 <button id="closeAuth" type="button">✕</button>
-        
+
                 <form id="loginForm">
                     <h2>Вход в аккаунт</h2>
-        
-                    <input type="text" id="loginUsername" placeholder="Имя пользователя" required>
-        
+
+                    <input type="email" id="loginUsername" placeholder="Электронная почта" required>
+
                     <input type="password" id="loginPassword" placeholder="Пароль" required>
-        
+
                     <button type="submit">Войти</button>
                     <p id="loginMessage"></p>
                 </form>
-        
+
                 <form id="registerForm" style="display: none;">
                     <h2>Регистрация</h2>
-        
+
                     <input type="text" id="registerUsername" placeholder="Имя пользователя" required>
-        
+
                     <input type="email" id="registerEmail" placeholder="Электронная почта" required>
-        
+
                     <input type="password" id="registerPassword" placeholder="Пароль" required>
-        
+
                     <button type="submit">Зарегистрироваться</button>
                     <p id="registerMessage"></p>
                 </form>

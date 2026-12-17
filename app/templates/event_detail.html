@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мероприятие — Афиша</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <a href="/" class="logo">Афиша</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <a href="/" class="back-link">← Вернуться к мероприятиям</a>
+        <section class="event-detail" id="eventDetail">
+            <p>Загрузка информации о мероприятии...</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Афиша. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        const eventId = {{ event_id }};
+
+        function addInfoItem(container, label, value) {
+            const item = document.createElement("div");
+            const heading = document.createElement("strong");
+            const text = document.createElement("p");
+
+            heading.textContent = label;
+            text.textContent = value || "Не указано";
+            item.append(heading, text);
+            container.appendChild(item);
+        }
+
+        async function loadEvent() {
+            const container = document.getElementById("eventDetail");
+
+            try {
+                const response = await fetch(`/api/events/${eventId}`);
+                if (!response.ok) {
+                    throw new Error("Мероприятие не найдено");
+                }
+
+                const event = await response.json();
+                document.title = `${event.title} — Афиша`;
+                container.innerHTML = "";
+
+                const card = document.createElement("article");
+                card.className = "event-detail-card";
+
+                if (event.image_url) {
+                    const image = document.createElement("img");
+                    image.className = "event-detail-image";
+                    image.src = event.image_url;
+                    image.alt = event.title;
+                    image.referrerPolicy = "no-referrer";
+                    image.addEventListener("error", () => image.remove());
+                    card.appendChild(image);
+                }
+
+                const category = document.createElement("span");
+                category.className = "event-category";
+                category.textContent = event.category || "Без категории";
+
+                const title = document.createElement("h1");
+                title.textContent = event.title;
+
+                const descriptionBlock = document.createElement("div");
+                descriptionBlock.className = "event-detail-description";
+
+                const descriptionTitle = document.createElement("h2");
+                descriptionTitle.textContent = "Описание мероприятия";
+
+                const description = document.createElement("p");
+                description.textContent = event.description || "Описание отсутствует.";
+
+                descriptionBlock.append(descriptionTitle, description);
+
+                const info = document.createElement("div");
+                info.className = "event-detail-info";
+
+                const date = new Date(event.event_date).toLocaleString("ru-RU", {
+                    dateStyle: "long",
+                    timeStyle: "short"
+                });
+
+                addInfoItem(info, "Дата и время", date);
+                addInfoItem(info, "Город", event.city);
+                addInfoItem(info, "Место проведения", event.venue);
+                addInfoItem(info, "Стоимость", event.price);
+
+                card.append(category, title, descriptionBlock, info);
+                container.appendChild(card);
+            } catch (error) {
+                container.textContent = "Не удалось загрузить мероприятие.";
+                console.error(error);
+            }
+        }
+
+        loadEvent();
+    </script>
+</body>
+</html>

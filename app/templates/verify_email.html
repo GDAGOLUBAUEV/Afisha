@@ -1,0 +1,4 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Подтверждение почты — Афиша</title><link rel="stylesheet" href="/static/css/style.css"></head><body><main class="container workspace"><section class="workspace-card"><h1>Подтверждение электронной почты</h1><p id="verifyMessage">Проверяем ссылку...</p><a href="/">Вернуться на сайт</a></section></main><script>
+const token=new URLSearchParams(location.search).get('token');
+(async()=>{const box=document.getElementById('verifyMessage');if(!token){box.textContent='Ссылка подтверждения не найдена.';return;}try{const r=await fetch('/api/verify-email?token='+encodeURIComponent(token),{method:'POST'});const d=await r.json();box.textContent=r.ok?d.message:(d.detail||'Не удалось подтвердить почту.');}catch(e){box.textContent='Ошибка соединения с сервером.';}})();
+</script></body></html>
